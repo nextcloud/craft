@@ -59,6 +59,7 @@ class subinfo(info.infoclass):
             "3.5.7",
             "3.5.8",
             "3.5.9",
+            "3.5.10",
             "3.6.1",
             "3.6.2",
             "3.6.3",
@@ -103,7 +104,7 @@ class subinfo(info.infoclass):
             f"--openssldir={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/etc/ssl",
         ]
 
-        self.defaultTarget = "3.6.5"
+        self.defaultTarget = "3.5.10"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
