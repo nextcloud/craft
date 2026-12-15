@@ -21,6 +21,8 @@ class subinfo(info.infoclass):
 
         self.targetDigests["5.8.4"] = (["4ce24038fd4221e0d13bc1a2de7a4db56e90b92b3bf75321f6c14be73f65de4b"], CraftHash.HashAlgorithm.SHA256)
 
+        self.patchLevel["5.8.4"] = 1
+
         self.defaultTarget = "5.8.4"
 
     def setDependencies(self):
@@ -36,4 +38,6 @@ class Package(CMakePackageBase):
             f"-DXZ_TOOL_LZMAINFO={self.subinfo.options.dynamic.buildTools.asOnOff}",
             f"-DXZ_TOOL_XZ={self.subinfo.options.dynamic.buildTools.asOnOff}",
             f"-DXZ_DOC={self.subinfo.options.dynamic.buildTools.asOnOff}",
+            # NLS on Windows needs UCRT and gettext-runtime >= 0.23.1, newer than our libs/gettext
+            "-DXZ_NLS=OFF",
         ]
