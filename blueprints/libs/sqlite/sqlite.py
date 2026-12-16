@@ -64,7 +64,12 @@ class subinfo(info.infoclass):
         self.targetDigests["3.53.2"] = (["8a310d0a16c7a90cacd4c884e70faa51c902afed2a89f63aaa0126ab83558a32"], CraftHash.HashAlgorithm.SHA256)
         self.patchToApply["3.53.2"] = [(".3.50", 1)]
 
-        self.defaultTarget = "3.53.2"
+        self.targets["3.55.0"] = "https://sqlite.org/2026/sqlite-amalgamation-3550000.zip"
+        self.targetInstSrc["3.55.0"] = "sqlite-amalgamation-3550000"
+        self.targetDigests["3.55.0"] = (["c3408626159420e3096ff78825648787eb92e3e1250ecbae1ea096cfeb1fd782"], CraftHash.HashAlgorithm.SHA256)
+        self.patchToApply["3.55.0"] = [(".3.50", 1)]
+
+        self.defaultTarget = "3.55.0"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
