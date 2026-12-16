@@ -37,8 +37,9 @@ class subinfo(info.infoclass):
         self.patchToApply["74.2"] = [("icu-71.1-20221112.diff", 1)]
         self.patchToApply["76.1"] = [("icu-71.1-20221112.diff", 1)]
         self.patchToApply["77.1"] = [("icu-71.1-20221112.diff", 1)]
-        self.patchToApply["78.1"] = [("icu-71.1-20221112.diff", 1)]
-        self.patchToApply["78.3"] = [("icu-71.1-20221112.diff", 1)]
+        for ver in ["78.1", "78.3"]:
+            self.patchToApply[ver] = [("icu-71.1-20221112.diff", 1), ("icu-23572.diff", 3)]
+            self.patchLevel[ver] = 1
 
         self.defaultTarget = "78.3"
 
